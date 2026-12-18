@@ -1,0 +1,219 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Logo from '../components/Logo.astro';
+import Builder from '../components/Builder.astro';
+import { company, nav, steps, models, prices, works, faq, topics } from '../data/site';
+const base = import.meta.env.BASE_URL;
+const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base>
+  <p class="draft">
+    <span>Черновик сайта «Крепостного двора». Подготовила студия <a href="https://orbient.pro" target="_blank" rel="noopener">Orbient</a>, заявки пока не отправляются.</span>
+  </p>
+
+  <header class="top" data-top>
+    <a class="logo" href={base} aria-label="Крепостной двор, на главную"><Logo /></a>
+    <a class="top-phone" href={`tel:${company.tel}`}>{company.phone}</a>
+    <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu" data-burger><span></span><span></span></button>
+  </header>
+
+  <div class="bar" data-bar inert>
+    <a class="logo" href={base} aria-label="Крепостной двор, на главную"><Logo /></a>
+    <nav class="bar-nav" aria-label="Разделы, закреплённое меню">{nav.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+    <a class="top-phone" href={`tel:${company.tel}`}>{company.phone}</a>
+  </div>
+
+  <dialog class="menu" id="menu" aria-label="Меню" data-menu>
+    <button class="menu-close" type="button" aria-label="Закрыть меню" data-menu-close><span></span><span></span></button>
+    <nav aria-label="Разделы">{nav.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+    <a class="menu-phone" href={`tel:${company.tel}`}>{company.phone}</a>
+    <p class="menu-note">{company.city}, {company.address}<br />{company.hours}</p>
+  </dialog>
+
+  <main id="main">
+    <section class="hero" data-hero style={`--smoke-a:url(${base}smoke-a.webp);--smoke-b:url(${base}smoke-b.webp)`}>
+      <div class="hero-img" data-hero-img>
+        <Pic name="hero" alt="Стела из чёрного гранита с колотыми краями на постаменте, вокруг дым" sizes="(max-width: 760px) 180vw, 80vw" widths={[828, 1280, 1920, 2752]} quality={78} eager />
+      </div>
+      <div class="smoke smoke-back" aria-hidden="true"><i class="fog fog-a"></i><i class="fog fog-b"></i></div>
+      <div class="smoke smoke-front" aria-hidden="true"><i class="fog fog-c"></i></div>
+      <div class="hero-in">
+        <h1 class="hero-h1">
+          <span class="hero-title metal" data-hero-title><span>Крепостной</span> <span>двор</span></span>
+          <span class="hero-sub" data-hero-fade>Памятники и благоустройство в Новокузнецке</span>
+        </h1>
+        <div class="hero-side" data-hero-fade>
+          <p class="hero-side-name">Комплекс ритуальных услуг</p>
+          <p>Памятники из гранита, портреты и надписи, кованые ограды, столы и лавки. Обустроим место под ключ, на работы даём гарантию.</p>
+        </div>
+        <div class="hero-cta" data-hero-fade>
+          <p class="hero-from">Ежедневно <b>с 9 до 18</b></p>
+          <a class="btn" href="#request"><span class="btn-txt">Посчитать бесплатно</span><span class="btn-ico" set:html={arrow} /></a>
+          <a class="hero-tel" href={`tel:${company.tel}`}>{company.phone}</a>
+        </div>
+        <nav class="hero-nav" aria-label="Разделы" data-hero-fade>
+          <a href={base} aria-current="page">Главная</a>
+          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        </nav>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-h">
+      <div class="about-text">
+        <h2 class="h2" id="about-h" data-title>О нас</h2>
+        <p data-rise>«Крепостной двор» — комплекс ритуальных услуг в Новокузнецке. Делаем памятники и надгробия, портреты и надписи, кованые ограды, столы и лавки, обустраиваем места под ключ.</p>
+        <p data-rise>Всё собрано на одной площадке: стелы, ограды и лавки стоят рядами, их можно посмотреть и потрогать. Поможем выбрать, посчитаем бесплатно и сами установим.</p>
+        <dl class="facts" data-rise>
+          <div><dt>Работаем</dt><dd>7 дней в неделю</dd></div>
+          <div><dt>Комплексы</dt><dd>3 вида</dd></div>
+          <div><dt>Расчёт</dt><dd>бесплатно</dd></div>
+        </dl>
+        <a class="btn btn-ghost" href="#catalog" data-rise><span class="btn-txt">Смотреть комплексы</span><span class="btn-ico" set:html={arrow} /></a>
+      </div>
+      <div class="collage">
+        <figure class="c-a" data-reveal><Pic name="place" alt="Площадка: ряды гранитных стел и плит с портретами под навесом" sizes="(max-width: 900px) 60vw, 22vw" widths={[400, 640, 900]} /></figure>
+        <figure class="c-b" data-reveal><Pic name="office" alt="Офис «Крепостного двора»: тёмно-серый дом за коваными воротами, рядом фургон с логотипом" sizes="(max-width: 900px) 40vw, 14vw" widths={[320, 480, 700]} /></figure>
+        <figure class="c-c" data-reveal><Pic name="banner" alt="Стенд «Крепостной двор. Наши работы» с фото комплексов из гранита, керамогранита и тротуарной плитки" sizes="(max-width: 900px) 40vw, 14vw" widths={[320, 480, 700]} /></figure>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="cat-h" data-cat>
+      <div class="sec-head">
+        <h2 class="h2" id="cat-h" data-title>Комплексы под ключ</h2>
+        <p data-rise>Обустраиваем место целиком: основание, облицовка, памятник, ограда, стол и лавка. Выберите вид — посчитаем стоимость под ваш участок.</p>
+      </div>
+      <ul class="cat-grid cx-grid" data-cat-grid>
+        {models.map((m, i) => (
+          <li class="cat-item">
+            <a class="cat-card" href="#request" data-model={`«${m.name}»`}>
+              <span class="cat-img"><Pic name={m.img} alt={m.name} sizes="(max-width: 760px) 92vw, 31vw" widths={[480, 720, 1000]} /></span>
+              <span class="cat-cap"><span class="cat-num">{num(i)}</span><span class="cat-name">{m.name}</span></span>
+              <span class="cx-text">{m.text}</span>
+              <span class="cat-ask">Узнать цену</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-h">
+      <h2 class="h2 center" id="work-h" data-title>Как мы работаем</h2>
+      <ol class="mosaic" data-mosaic>
+        {steps.map((s, i) => (
+          <li class={`tile t${i}`} data-tile>
+            <figure>
+              <div class="tile-img"><Pic name={s.img} alt={s.alt} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 40vw" widths={[480, 720, 1080, 1400]} /></div>
+              <figcaption><h3>{s.title}</h3><p>{s.text}</p></figcaption>
+            </figure>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="statement" aria-labelledby="st-h">
+      <h2 class="st-title" id="st-h">
+        <span class="st-l metal" data-st="-1">Крепко</span>
+        <span class="st-r metal" data-st="1">и надолго</span>
+      </h2>
+      <figure class="st-img" data-st-img><Pic name="steles" alt="Две стелы из тёмного гранита на площадке" sizes="(max-width: 760px) 70vw, 26vw" widths={[400, 640, 900]} /></figure>
+      <blockquote class="st-quote" data-rise>
+        <p>Камень, металл и плитка в одном месте: выбираете на площадке, мы делаем и ставим.</p>
+        <footer>Крепостной двор, Новокузнецк</footer>
+      </blockquote>
+    </section>
+
+    <section class="prices" id="prices" aria-labelledby="prices-h">
+      <div class="sec-head">
+        <h2 class="h2" id="prices-h" data-title>Услуги</h2>
+        <p data-rise>Всё для памятника и участка. Стоимость посчитаем по эскизу бесплатно, по телефону или на площадке.</p>
+      </div>
+      <div class="prices-body">
+        <div class="prices-stone" aria-hidden="true">
+          <figure data-prices-img><Pic name="stele" alt="" sizes="(max-width: 760px) 40vw, 14vw" widths={[320, 480, 700]} /></figure>
+        </div>
+        <ul class="rows rows-svc">
+          {prices.map((p) => (
+            <li class="row" data-row>
+              <span class="row-price">{p.price}</span>
+              <span class="row-name">{p.name}{p.note && <small>{p.note}</small>}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="sec-foot"><a class="btn" href="#request" data-topic="Памятник"><span class="btn-txt">Узнать цену</span><span class="btn-ico" set:html={arrow} /></a></div>
+    </section>
+
+    <section class="works" id="works" aria-labelledby="works-h">
+      <div class="sec-head">
+        <h2 class="h2" id="works-h" data-title>Наши работы</h2>
+        <p data-rise>Готовые участки на кладбищах Новокузнецка и образцы с нашей площадки.</p>
+      </div>
+      <ul class="works-strip" data-works tabindex="0" aria-label="Фото готовых работ, листаются вбок">
+        {works.map((w) => <li><Pic name={w.img} alt={w.alt} sizes="(max-width: 760px) 78vw, 30vw" widths={[400, 640, 900]} /></li>)}
+      </ul>
+    </section>
+
+    <Builder />
+
+    <section class="faq" id="faq" aria-labelledby="faq-h">
+      <div class="sec-head"><h2 class="h2" id="faq-h" data-title>Вопросы</h2></div>
+      <div class="faq-list">
+        {faq.map((f, i) => (
+          <details class="qa" data-row open={i === 0}>
+            <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="request" id="request" aria-labelledby="req-h">
+      <div class="req-img" aria-hidden="true"><Pic name="granite2" alt="" sizes="(max-width: 900px) 100vw, 55vw" widths={[640, 960, 1280]} /></div>
+      <div class="req-in">
+        <div class="sec-head">
+          <h2 class="h2" id="req-h" data-title>Посчитаем бесплатно</h2>
+          <p data-rise>Оставьте телефон: перезвоним, ответим на вопросы и посчитаем памятник. Или приезжайте на площадку: покажем образцы вживую.</p>
+        </div>
+        <div class="req-grid">
+        <form class="req-form" data-form novalidate>
+          <fieldset class="opts opts-topic"><legend>Что нужно</legend>
+            {topics.map((t) => <label><input type="checkbox" name="topic" value={t} /><span>{t}</span></label>)}
+          </fieldset>
+          <label class="line"><span>Имя</span><input name="name" autocomplete="given-name" required maxlength="40" /></label>
+          <label class="line"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7" maxlength="20" /></label>
+          <div class="req-thumb" data-form-thumb hidden><div data-thumb-svg></div><p data-thumb-text></p></div>
+          <label class="line"><span>Комментарий</span><textarea name="comment" rows="3" maxlength="800" data-comment></textarea></label>
+          <label class="agree"><input type="checkbox" name="agree" required /><span>Даю <a href={`${base}consent/`}>согласие на обработку персональных данных</a></span></label>
+          <button class="btn" type="submit"><span class="btn-txt">Отправить заявку</span><span class="btn-ico" set:html={arrow} /></button>
+          <p class="form-msg" role="status" aria-live="polite" data-form-msg></p>
+        </form>
+        <dl class="contacts">
+          <div><dt>Телефон</dt><dd><a href={`tel:${company.tel}`}>{company.phone}</a></dd></div>
+          <div><dt>Площадка</dt><dd>{company.city}, {company.address}<br />{company.addressNote}</dd></div>
+          <div><dt>Часы</dt><dd>{company.hours}</dd></div>
+          <div><dt>На карте</dt><dd><a href={company.map} target="_blank" rel="noopener">Яндекс Карты</a></dd></div>
+        </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-cols">
+      <div><h3>Компания</h3><a href="#about">О нас</a><a href="#work">Как работаем</a><a href="#works">Наши работы</a></div>
+      <div><h3>Заказ</h3><a href="#catalog">Комплексы</a><a href="#prices">Услуги</a><a href="#constructor">Конструктор</a><a href="#faq">Вопросы</a></div>
+      <div><h3>Связь</h3><a href={`tel:${company.tel}`}>{company.phone}</a><span>{company.city}, {company.address}</span><span>{company.hoursShort}</span></div>
+      <div><h3>Документы</h3><a href={`${base}privacy/`}>Политика данных</a><a href={`${base}consent/`}>Согласие</a></div>
+    </div>
+    <p class="foot-mark metal" data-wordmark aria-hidden="true"><span>Крепостной</span> <span>двор</span></p>
+    <p class="foot-slogan">Комплекс ритуальных услуг</p>
+    <p class="foot-note">© 2026 Крепостной двор, Новокузнецк. Черновик сайта от студии <a href="https://orbient.pro" target="_blank" rel="noopener">Orbient</a>. Фото работ и площадки — из карточки компании на Яндекс Картах, иллюстрация на первом экране создана нейросетью.</p>
+  </footer>
+
+  <div class="dock" data-dock>
+    <a class="dock-call" href={`tel:${company.tel}`}>Позвонить</a>
+    <a class="dock-req" href="#request">Заявка</a>
+  </div>
+</Base>
